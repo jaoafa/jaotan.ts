@@ -20,11 +20,11 @@
     "lint:eslint": "eslint . -c eslint.config.mjs",
     "start": "tsx ./src/main.ts",
     "lint:tsc": "tsc",
-    "fix": "run-z fix:prettier fix:eslint",
+    "fix": "run-s fix:prettier fix:eslint",
     "fix:eslint": "eslint . -c eslint.config.mjs --fix",
     "test": "jest --runInBand --passWithNoTests --detectOpenHandles --forceExit",
     "fix:prettier": "prettier --write src",
-    "lint": "run-z lint:prettier,lint:eslint,lint:tsc",
+    "lint": "run-p lint:prettier lint:eslint lint:tsc",
     "generate-schema": "typescript-json-schema --esModuleInterop --required src/config.ts ConfigInterface -o schema/Configuration.json"
   },
   "devDependencies": {
@@ -46,8 +46,8 @@
     "jest": "30.5.2",
     "jest-expect-message": "1.1.3",
     "node-cron": "4.6.0",
+    "npm-run-all2": "9.1.0",
     "prettier": "3.10.1",
-    "run-z": "2.1.0",
     "sudachi-wasm333": "1.0.4",
     "ts-jest": "29.4.15",
     "tsx": "4.23.15",
