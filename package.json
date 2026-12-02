@@ -30,7 +30,7 @@
   "devDependencies": {
     "@babel/plugin-transform-modules-commonjs": "8.1.4",
     "@book000/eslint-config": "1.17.18",
-    "@book000/node-utils": "1.26.55",
+    "@book000/node-utils": "1.26.56",
     "@napi-rs/canvas": "1.2.1",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.11",
