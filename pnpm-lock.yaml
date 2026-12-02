@@ -195,8 +195,8 @@ importers:
         specifier: 1.17.18
         version: 1.17.18(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       '@book000/node-utils':
-        specifier: 1.26.55
-        version: 1.26.55
+        specifier: 1.26.56
+        version: 1.26.56
       '@napi-rs/canvas':
         specifier: 1.2.1
         version: 1.2.1
@@ -515,8 +515,8 @@ packages:
     peerDependencies:
       eslint: ^10.4.0
 
-  '@book000/node-utils@1.26.55':
-    resolution: {integrity: sha512-olTTV/F0cqCfPqff/6kncsttBKUKPdbVxeIXHT0Ea+ar9CFp6eAieGz0SWoh87GlbjY7+V1uUfwi86s1UKHAxQ==}
+  '@book000/node-utils@1.26.56':
+    resolution: {integrity: sha512-ZVDC/zyGczLTnoljG/yaHjajz3/tpn6fMRdBhcH5XDGE8za97FX41KirRDK1AGk+mMjRmmlMIx1qJikZtz434Q==}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -4169,7 +4169,7 @@ snapshots:
       - ts-declaration-location
       - typescript
 
-  '@book000/node-utils@1.26.55':
+  '@book000/node-utils@1.26.56':
     dependencies:
       '@sentry/node': 11.20.0
       cycle: 1.0.3
