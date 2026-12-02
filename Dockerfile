@@ -1,6 +1,6 @@
 FROM ghcr.io/pnpm/pnpm:12.24.0-alpine AS pnpm
 
-FROM node:26-alpine
+FROM node:26-alpine AS runner
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
