@@ -15,16 +15,18 @@ export class MeetingNewVoteEvent extends BaseDiscordEvent<'messageCreate'> {
       config.get('discord').channel?.meetingVote ?? '1149598703846440960'
 
     // #meeting_vote チャンネル以外は無視
-    if (message.channel.id !== meetingVoteChannelId) return
     // メンバーが取得できない場合は無視
-    if (!message.member) return
     // Botは無視
-    if (message.author.bot) return
     // サーバのテキストチャンネル以外は無視
-    if (message.channel.type !== ChannelType.GuildText) return
-
     // すでにピン留めされたメッセージは無視
-    if (message.pinned) return
+    if (
+      message.channel.id !== meetingVoteChannelId ||
+      !message.member ||
+      message.author.bot ||
+      message.channel.type !== ChannelType.GuildText ||
+      message.pinned
+    )
+      return
 
     const channel = message.channel
     const meetingVoteFeature = new MeetingVote(channel)

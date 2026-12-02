@@ -10,8 +10,12 @@ describe('MeetingVote', () => {
     const feature = new MeetingVote(channel as never)
     Object.defineProperty(feature, 'memberIds', { value: ['test-user'] })
 
-    expect(feature.hasVoteRight({ id: 'test-user' } as User)).toBe(true)
-    expect(feature.hasVoteRight({ id: 'unlisted' } as User)).toBe(false)
+    expect(feature.hasVoteRight({ id: 'test-user' } as unknown as User)).toBe(
+      true
+    )
+    expect(feature.hasVoteRight({ id: 'unlisted' } as unknown as User)).toBe(
+      false
+    )
   })
 
   it('pins a new default message, adds three vote reactions, and posts instructions', async () => {

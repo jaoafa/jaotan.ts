@@ -27,9 +27,8 @@ export class PinReactionEvent extends BaseDiscordEvent<'messageReactionAdd'> {
     }
 
     // サーバ以外は無視 & メンバーが取得できない場合は無視
-    if (!message.inGuild() || !message.member) return
     // Botは無視
-    if (user.bot) return
+    if (!message.inGuild() || !message.member || user.bot) return
     // サーバのテキストチャンネルとスレッド以外は無視
     if (
       message.channel.type !== ChannelType.GuildText &&
@@ -39,12 +38,14 @@ export class PinReactionEvent extends BaseDiscordEvent<'messageReactionAdd'> {
       return
     // リアクションしたユーザにメッセージの書き込み権限がない場合は無視
     const permissions = message.channel.permissionsFor(user)
-    if (!permissions?.has(PermissionFlagsBits.SendMessages)) return
-
     // すでにピン止めされている場合は無視
-    if (message.pinned) return
     // リアクションがピン絵文字でない場合は無視
-    if (reaction.emoji.name !== '📌') return
+    if (
+      !permissions?.has(PermissionFlagsBits.SendMessages) ||
+      message.pinned ||
+      reaction.emoji.name !== '📌'
+    )
+      return
 
     // メッセージをピン止めする
     await message.pin()

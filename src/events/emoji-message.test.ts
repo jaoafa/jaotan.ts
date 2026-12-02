@@ -30,7 +30,7 @@ describe('EmojiMessageEvent', () => {
     const addMessageEmojis = jest
       .spyOn(EmojiRanking.prototype, 'addMessageEmojis')
       .mockImplementation(() => undefined)
-    const event = new EmojiMessageEvent({} as Discord)
+    const event = new EmojiMessageEvent({} as unknown as Discord)
     const message = {
       author: { bot: false },
       inGuild: () => true,
@@ -52,7 +52,7 @@ describe('EmojiMessageEvent', () => {
       EmojiRanking.prototype,
       'addMessageEmojis'
     )
-    const event = new EmojiMessageEvent({} as Discord)
+    const event = new EmojiMessageEvent({} as unknown as Discord)
     const message = {
       author,
       inGuild: () => inGuild,

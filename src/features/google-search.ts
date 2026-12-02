@@ -62,11 +62,7 @@ export class GoogleSearch {
       throw new Error('Invalid searchType')
     }
 
-    if (this.isRequestLimitExceeded()) {
-      throw new Error('Google Custom Search API request limit exceeded')
-    }
-
-    if (this.isRequestLimitExceeded()) {
+    if (this.isRequestLimitExceeded() || this.isRequestLimitExceeded()) {
       throw new Error('Google Custom Search API request limit exceeded')
     }
 

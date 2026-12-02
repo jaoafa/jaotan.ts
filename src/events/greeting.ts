@@ -28,11 +28,14 @@ export class GreetingEvent extends BaseDiscordEvent<'messageCreate'> {
       config.get('discord').channel?.greeting ?? '1149587870273773569'
 
     // #greeting チャンネル以外は無視
-    if (message.channel.id !== greetingChannelId) return
     // メンバーが取得できない場合は無視
-    if (!message.member) return
     // Botは無視
-    if (message.author.bot) return
+    if (
+      message.channel.id !== greetingChannelId ||
+      !message.member ||
+      message.author.bot
+    )
+      return
 
     // jao, afa 以外はメッセージを削除
     if (message.content !== 'jao' && message.content !== 'afa') {

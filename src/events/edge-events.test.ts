@@ -62,7 +62,9 @@ describe('NitrotanMessageEvent', () => {
       attachments: { some: () => false },
     }
 
-    await new NitrotanMessageEvent({} as Discord).execute(message as never)
+    await new NitrotanMessageEvent({} as unknown as Discord).execute(
+      message as never
+    )
 
     expect(add).toHaveBeenCalledWith('user-1', 'USE_ANIMATION_EMOJI_MESSAGE')
   })
@@ -78,7 +80,7 @@ describe('NitrotanReactionEvent', () => {
       message: { partial: false, inGuild: () => false },
     }
 
-    await new NitrotanReactionEvent({} as Discord).execute(
+    await new NitrotanReactionEvent({} as unknown as Discord).execute(
       reaction as never,
       { partial: false, id: 'user-1' } as never
     )

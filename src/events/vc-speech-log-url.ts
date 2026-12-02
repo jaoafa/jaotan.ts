@@ -12,9 +12,8 @@ export class VCSpeechLogMessageUrlEvent extends BaseDiscordEvent<'messageCreate'
 
   async execute(message: Message<true>): Promise<void> {
     // メンバーが取得できない場合は無視
-    if (!message.member) return
     // Botは無視
-    if (message.author.bot) return
+    if (!message.member || message.author.bot) return
 
     // メッセージにURLが含まれていない場合は無視
     const messageUrlMatch = message.content.match(this.messageUrlRegex)

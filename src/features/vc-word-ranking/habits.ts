@@ -67,15 +67,17 @@ export function buildHabits(input: {
   const habits: SpeakerHabit[] = []
   for (const [, speaker, speakerUnits, words] of rows) {
     const otherUnits = totalUnits - speakerUnits
-    if (otherUnits === 0) continue
-    if (speakerUnits < HABIT_MIN_SPEAKER_UNITS) continue
+    if (otherUnits === 0 || speakerUnits < HABIT_MIN_SPEAKER_UNITS) continue
 
     const ranked = words
       .flatMap(([word, units]): HabitWord[] => {
         const stat = input.stats.get(word)
-        if (stat === undefined) return []
-        if (units < HABIT_MIN_WORD_UNITS) return []
-        if (stat.users < HABIT_MIN_WORD_USERS) return []
+        if (
+          stat === undefined ||
+          units < HABIT_MIN_WORD_UNITS ||
+          stat.users < HABIT_MIN_WORD_USERS
+        )
+          return []
         const others = stat.units - units
         return [
           {

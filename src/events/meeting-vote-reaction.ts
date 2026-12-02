@@ -32,16 +32,19 @@ export class MeetingReactionVoteEvent extends BaseDiscordEvent<'messageReactionA
       ? await reaction.message.fetch()
       : reaction.message
     // #meeting_vote チャンネル以外は無視
-    if (message.channel.id !== meetingVoteChannelId) return
     // サーバ以外は無視 & メンバーが取得できない場合は無視
-    if (!message.inGuild() || !message.member) return
     // Botは無視
-    if (user.bot) return
     // サーバのテキストチャンネル以外は無視
-    if (message.channel.type !== ChannelType.GuildText) return
-
     // ピン留めされていないメッセージは無視
-    if (!message.pinned) return
+    if (
+      message.channel.id !== meetingVoteChannelId ||
+      !message.inGuild() ||
+      !message.member ||
+      user.bot ||
+      message.channel.type !== ChannelType.GuildText ||
+      !message.pinned
+    )
+      return
 
     // PartialUserの場合はfetch
     if (user.partial) {

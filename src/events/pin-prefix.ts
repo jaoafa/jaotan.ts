@@ -9,9 +9,8 @@ export class PinPrefixEvent extends BaseDiscordEvent<'messageCreate'> {
 
   async execute(message: Message<true>): Promise<void> {
     // メンバーが取得できない場合は無視
-    if (!message.member) return
     // Botは無視
-    if (message.author.bot) return
+    if (!message.member || message.author.bot) return
     // サーバのテキストチャンネルとスレッド以外は無視
     if (
       message.channel.type !== ChannelType.GuildText &&
@@ -20,10 +19,8 @@ export class PinPrefixEvent extends BaseDiscordEvent<'messageCreate'> {
     )
       return
     // メッセージの先頭にピン絵文字がついていない場合は無視
-    if (!message.content.startsWith('📌')) return
-
     // すでにピン止めされている場合は無視
-    if (message.pinned) return
+    if (!message.content.startsWith('📌') || message.pinned) return
 
     // メッセージをピン止めする
     await message.pin()

@@ -211,7 +211,6 @@ export class Birthday {
     // 2000年01月01日
     // 20000101
     // 2000 01 01
-
     // 年なし
     // 01-01
     // 01/01
@@ -219,9 +218,7 @@ export class Birthday {
     // 01月01日
     // 0101
     // 01 01
-
-    if (!input) return null
-    if (typeof input !== 'string') return null
+    if (!input || typeof input !== 'string') return null
 
     const patternsWithYear = [
       /^(?<year>\d{4})[./年-](?<month>\d{1,2})[./月-](?<day>\d{1,2})日?$/,

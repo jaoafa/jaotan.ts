@@ -43,12 +43,8 @@ export class GreetingTimeoutTask extends BaseDiscordTask {
 
       for (const member of guild.members.cache.values()) {
         // Botは除外
-        if (member.user.bot) {
-          continue
-        }
-
         // 参加日時が取得できない場合はスキップ
-        if (!member.joinedAt) {
+        if (member.user.bot || !member.joinedAt) {
           continue
         }
 
