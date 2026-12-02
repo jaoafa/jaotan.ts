@@ -28,7 +28,7 @@ describe('NitrotanOptimizeTask', () => {
     const optimize = jest.fn().mockResolvedValue(undefined)
     jest.spyOn(Nitrotan, 'of').mockResolvedValue({ optimize } as never)
 
-    await new NitrotanOptimizeTask({} as Discord).execute()
+    await new NitrotanOptimizeTask({} as unknown as Discord).execute()
 
     expect(optimize).toHaveBeenCalled()
   })
@@ -61,7 +61,7 @@ describe('NitrotanProfileTask', () => {
     }
     jest.spyOn(Nitrotan, 'of').mockResolvedValue(nitrotan as never)
 
-    await new NitrotanProfileTask({} as Discord).execute()
+    await new NitrotanProfileTask({} as unknown as Discord).execute()
 
     expect(add).toHaveBeenCalledWith('member-1', 'AVATAR_ANIME')
   })

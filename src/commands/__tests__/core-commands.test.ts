@@ -144,7 +144,7 @@ describe('UnmuteCommand', () => {
   it('reports a missing member', async () => {
     const input = message({ member: null })
 
-    await new UnmuteCommand().execute({} as Discord, input)
+    await new UnmuteCommand().execute({} as unknown as Discord, input)
 
     expect(input.reply).toHaveBeenCalledWith({
       embeds: [expect.objectContaining({ title: 'エラー' })],
@@ -154,7 +154,7 @@ describe('UnmuteCommand', () => {
   it('unmutes the member and confirms success', async () => {
     const input = message()
 
-    await new UnmuteCommand().execute({} as Discord, input)
+    await new UnmuteCommand().execute({} as unknown as Discord, input)
 
     expect(input.member?.voice.setMute).toHaveBeenCalledWith(false)
     expect(input.reply).toHaveBeenCalledWith({
@@ -193,7 +193,10 @@ describe('BirthdayCommand', () => {
     it.each(['1', '20', '100'])('sets the valid age %s', async (arg) => {
       const input = message()
 
-      await new BirthdayCommand().execute({} as Discord, input, ['force', arg])
+      await new BirthdayCommand().execute({} as unknown as Discord, input, [
+        'force',
+        arg,
+      ])
 
       expect(mockForce).toHaveBeenCalledWith('user-1', Number(arg))
     })
@@ -210,7 +213,7 @@ describe('BirthdayCommand', () => {
     ])('rejects invalid input %j without saving', async (args) => {
       const input = message()
 
-      await new BirthdayCommand().execute({} as Discord, input, [
+      await new BirthdayCommand().execute({} as unknown as Discord, input, [
         'force',
         ...args,
       ])
@@ -223,7 +226,9 @@ describe('BirthdayCommand', () => {
   it('shows help for an unknown subcommand', async () => {
     const input = message()
 
-    await new BirthdayCommand().execute({} as Discord, input, ['unknown'])
+    await new BirthdayCommand().execute({} as unknown as Discord, input, [
+      'unknown',
+    ])
 
     expect(input.channel.send).toHaveBeenCalledWith({
       embeds: [expect.anything()],
@@ -235,7 +240,9 @@ describe('OriginCommand', () => {
   it('rejects non-numeric anniversary indexes without network access', async () => {
     const input = message()
 
-    await new OriginCommand().execute({} as Discord, input, ['first'])
+    await new OriginCommand().execute({} as unknown as Discord, input, [
+      'first',
+    ])
 
     expect(input.reply).toHaveBeenCalledWith(
       expect.stringContaining('記念日ナンバーは半角数字です')
@@ -247,7 +254,9 @@ describe('SetbannerCommand', () => {
   it('sets a generated banner and sends it as an attachment', async () => {
     const input = message()
 
-    await new SetbannerCommand().execute({} as Discord, input, ['hello'])
+    await new SetbannerCommand().execute({} as unknown as Discord, input, [
+      'hello',
+    ])
 
     expect(input.guild.setBanner).toHaveBeenCalledWith(
       expect.any(Buffer),
@@ -264,7 +273,7 @@ describe('AkakeseCommand', () => {
   it('defaults the target mention to the author', async () => {
     const input = message({ author: { id: '123456789' } })
 
-    await new AkakeseCommand().execute({} as Discord, input, [])
+    await new AkakeseCommand().execute({} as unknown as Discord, input, [])
 
     expect(input.channel.send).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -276,7 +285,9 @@ describe('AkakeseCommand', () => {
   it('normalizes a numeric target id to a user mention', async () => {
     const input = message()
 
-    await new AkakeseCommand().execute({} as Discord, input, ['123456789'])
+    await new AkakeseCommand().execute({} as unknown as Discord, input, [
+      '123456789',
+    ])
 
     expect(input.channel.send).toHaveBeenCalledWith(
       expect.objectContaining({

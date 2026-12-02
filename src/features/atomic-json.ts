@@ -42,10 +42,7 @@ export class SerialQueue {
 
   enqueue<T>(task: () => Promise<T>): Promise<T> {
     const result = this.queue.then(task)
-    this.queue = result.then(
-      () => undefined,
-      () => undefined
-    )
+    this.queue = result.then(() => undefined).catch(() => undefined)
     return result
   }
 }

@@ -5,8 +5,8 @@ import { DatabaseSync } from 'node:sqlite'
 import { AzureTranslator } from '@/features/azure-translator'
 import { TranslationUsageStore } from '@/features/translation-usage-store'
 
-function response(body: unknown, status = 200): Response {
-  return Response.json(body, { status })
+function response(body: unknown): Response {
+  return Response.json(body)
 }
 
 describe('AzureTranslator', () => {

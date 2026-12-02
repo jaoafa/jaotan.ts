@@ -54,10 +54,10 @@ export function getSingleMonthRange(monthKey: string): {
   }
 }
 
-function previousMonths(monthKey: string, count: number): string[] {
+function previousMonths(monthKey: string): string[] {
   const months: string[] = []
   let current = monthKey
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < HISTORY_MONTHS; i++) {
     current = getPreviousMonthKey(current)
     months.push(current)
   }
@@ -65,10 +65,7 @@ function previousMonths(monthKey: string, count: number): string[] {
 }
 
 export function getMonthWindow(targetMonth: string): MonthWindow {
-  const months = [
-    ...previousMonths(targetMonth, HISTORY_MONTHS).toReversed(),
-    targetMonth,
-  ]
+  const months = [...previousMonths(targetMonth).toReversed(), targetMonth]
   return {
     months,
     startMs: monthStartMs(months[0]),
@@ -256,7 +253,7 @@ export function buildRanking(
   const target = stats.get(targetMonth)
   if (!target) return { frequent: [], newcomers: [] }
 
-  const history = previousMonths(targetMonth, HISTORY_MONTHS)
+  const history = previousMonths(targetMonth)
   const window = [targetMonth, ...history]
   const isGeneric = (word: string) =>
     window.every((month) => {

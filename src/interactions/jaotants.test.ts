@@ -64,9 +64,9 @@ describe('jaotants command', () => {
     ...overrides,
   })
 
-  const deleteChannel = (id: string) => {
+  const deleteNewChannel = () => {
     channels = Object.fromEntries(
-      Object.entries(channels).filter(([key]) => key !== id)
+      Object.entries(channels).filter(([key]) => key !== CHANNEL_NEW)
     )
   }
 
@@ -382,7 +382,7 @@ describe('jaotants command', () => {
 
     it('removes a deleted channel by id', async () => {
       await store.add('vc-speech-log', CHANNEL_NEW)
-      deleteChannel(CHANNEL_NEW)
+      deleteNewChannel()
 
       const interaction = await run({
         subcommand: 'remove',
@@ -440,7 +440,7 @@ describe('jaotants command', () => {
   describe('list', () => {
     it('lists channels as mentions and unresolved ones as ids', async () => {
       await store.add('vc-speech-log', CHANNEL_NEW)
-      deleteChannel(CHANNEL_NEW)
+      deleteNewChannel()
 
       const interaction = await run({ subcommand: 'list' })
 

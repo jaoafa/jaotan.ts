@@ -9,7 +9,7 @@ class ExampleJob extends BaseDiscordJob {
 describe('BaseDiscordJob', () => {
   it('registers the schedule in the Tokyo timezone and runs the callback', async () => {
     const schedule = jest.fn()
-    const job = new ExampleJob({} as Discord)
+    const job = new ExampleJob({} as unknown as Discord)
 
     job.register({ schedule } as never)
     const [, callback] = schedule.mock.calls.at(0) as unknown as [

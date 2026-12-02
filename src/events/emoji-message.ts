@@ -9,8 +9,7 @@ export class EmojiMessageEvent extends BaseDiscordEvent<'messageCreate'> {
   readonly eventName = 'messageCreate'
 
   execute(message: Message): Promise<void> {
-    if (message.author.bot) return Promise.resolve()
-    if (!message.inGuild()) return Promise.resolve()
+    if (message.author.bot || !message.inGuild()) return Promise.resolve()
 
     const emojis = extractMessageEmojis(message.content)
     if (emojis.length > 0) {

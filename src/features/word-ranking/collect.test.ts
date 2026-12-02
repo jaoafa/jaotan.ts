@@ -29,11 +29,8 @@ const apiError = (status: number) =>
     '/test',
     {}
   )
-const snowflake = (timestampMs: number, increment: number): string =>
-  (
-    ((BigInt(timestampMs) - DISCORD_EPOCH) << 22n) +
-    BigInt(increment)
-  ).toString()
+const snowflake = (timestampMs: number): string =>
+  ((BigInt(timestampMs) - DISCORD_EPOCH) << 22n).toString()
 
 describe('isSkippableDiscordError', () => {
   it.each([
@@ -85,8 +82,8 @@ describe('toWordMessage', () => {
 })
 
 describe('fetchMessages', () => {
-  const discordMessage = (timestampMs: number, increment: number) => ({
-    id: snowflake(timestampMs, increment),
+  const discordMessage = (timestampMs: number) => ({
+    id: snowflake(timestampMs),
     createdTimestamp: timestampMs,
   })
   const asCollection = (messages: ReturnType<typeof discordMessage>[]) =>
@@ -101,9 +98,9 @@ describe('fetchMessages', () => {
 
   it('starts just before the window start and returns batches oldest first', async () => {
     const first = [
-      discordMessage(START + 3000, 0),
-      discordMessage(START + 1000, 0),
-      discordMessage(START + 2000, 0),
+      discordMessage(START + 3000),
+      discordMessage(START + 1000),
+      discordMessage(START + 2000),
     ]
     const fetch = jest
       .fn()
@@ -116,7 +113,7 @@ describe('fetchMessages', () => {
     expect(batches).toEqual([[first[1].id, first[2].id, first[0].id]])
     expect(fetch).toHaveBeenNthCalledWith(1, {
       limit: 100,
-      after: (BigInt(snowflake(START, 0)) - 1n).toString(),
+      after: (BigInt(snowflake(START)) - 1n).toString(),
     })
     expect(fetch).toHaveBeenNthCalledWith(2, {
       limit: 100,
@@ -125,8 +122,8 @@ describe('fetchMessages', () => {
   })
 
   it('stops at the window end and drops messages at or after it', async () => {
-    const inside = discordMessage(END - 1, 0)
-    const outside = discordMessage(END, 0)
+    const inside = discordMessage(END - 1)
+    const outside = discordMessage(END)
     const fetch = jest.fn().mockResolvedValue(asCollection([outside, inside]))
     const source = { messages: { fetch } } as unknown as MessageSource
 

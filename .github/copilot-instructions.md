@@ -37,7 +37,7 @@ src/
 
 ### 基底クラス
 
-- **コマンド**: `BaseCommand` クラスを継承
+- **コマンド**: `BaseCommand` インターフェースを実装
 - **イベント**: `BaseDiscordEvent` クラスを継承
 - **タスク**: `BaseDiscordTask` クラスを継承
 
@@ -155,10 +155,9 @@ describe('Birthday', () => {
 ### 基本的なコマンド
 
 ```typescript
-export class ExampleCommand extends BaseCommand {
-  constructor(discord: Discord) {
-    super(discord, 'example', 'Example command description')
-  }
+export class ExampleCommand implements BaseCommand {
+  readonly name = 'example'
+  readonly permissions = null
 
   async execute(interaction: ChatInputCommandInteraction): Promise<void> {
     const logger = Logger.configure('ExampleCommand.execute')

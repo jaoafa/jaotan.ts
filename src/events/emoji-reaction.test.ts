@@ -39,10 +39,13 @@ describe('Emoji reaction events', () => {
       message: { partial: false, inGuild: () => true },
     } as unknown as MessageReaction
 
-    await new EmojiReactionAddEvent({} as Discord).execute(reaction, {
-      partial: false,
-      bot: false,
-    } as User)
+    await new EmojiReactionAddEvent({} as unknown as Discord).execute(
+      reaction,
+      {
+        partial: false,
+        bot: false,
+      } as unknown as User
+    )
 
     expect(add).toHaveBeenCalledWith({
       kind: 'custom',
@@ -61,10 +64,13 @@ describe('Emoji reaction events', () => {
       message: { partial: false, inGuild: () => true },
     } as unknown as MessageReaction
 
-    await new EmojiReactionRemoveEvent({} as Discord).execute(reaction, {
-      partial: false,
-      bot: false,
-    } as User)
+    await new EmojiReactionRemoveEvent({} as unknown as Discord).execute(
+      reaction,
+      {
+        partial: false,
+        bot: false,
+      } as unknown as User
+    )
 
     expect(remove).toHaveBeenCalledWith({
       kind: 'unicode',

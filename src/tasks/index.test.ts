@@ -27,7 +27,7 @@ class ExampleTask extends BaseDiscordTask {
 
 describe('BaseDiscordTask', () => {
   it('converts the configured seconds to milliseconds and runs each tick', async () => {
-    const task = new ExampleTask({} as Discord)
+    const task = new ExampleTask({} as unknown as Discord)
 
     await task.register()
 

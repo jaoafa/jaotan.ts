@@ -94,7 +94,7 @@ describe('NewDiscussionMention', () => {
 
 describe('PinPrefixEvent', () => {
   it('pins an eligible message prefixed with the pin emoji', async () => {
-    const event = new PinPrefixEvent({} as Discord)
+    const event = new PinPrefixEvent({} as unknown as Discord)
     const input = {
       member: {},
       author: { bot: false },
@@ -110,7 +110,7 @@ describe('PinPrefixEvent', () => {
   })
 
   it('ignores messages without the prefix', async () => {
-    const event = new PinPrefixEvent({} as Discord)
+    const event = new PinPrefixEvent({} as unknown as Discord)
     const input = {
       member: {},
       author: { bot: false },

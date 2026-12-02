@@ -27,9 +27,9 @@ describe('PinReactionEvent', () => {
       message,
       emoji: { name: '📌' },
     } as unknown as MessageReaction
-    const user = { partial: false, bot: false } as User
+    const user = { partial: false, bot: false } as unknown as User
 
-    await new PinReactionEvent({} as Discord).execute(reaction, user)
+    await new PinReactionEvent({} as unknown as Discord).execute(reaction, user)
 
     expect(message.pin).toHaveBeenCalled()
   })
@@ -51,10 +51,10 @@ describe('PinReactionEvent', () => {
       emoji: { name: '👍' },
     } as unknown as MessageReaction
 
-    await new PinReactionEvent({} as Discord).execute(reaction, {
+    await new PinReactionEvent({} as unknown as Discord).execute(reaction, {
       partial: false,
       bot: false,
-    } as User)
+    } as unknown as User)
 
     expect(message.pin).not.toHaveBeenCalled()
   })
