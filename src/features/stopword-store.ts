@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { Logger } from '@book000/node-utils'
-import { SerialQueue, writeJsonAtomically } from './atomic-json'
+import { Logger, writeJsonAtomic } from '@book000/node-utils'
+import { JSON_STORE_WRITE_OPTIONS, SerialQueue } from './atomic-json'
 import { ChannelConfigUnavailableError } from './channel-config-store'
 import { StopwordData } from './word-ranking/types'
 import { normalizeWord } from './word-ranking/words'
@@ -117,7 +117,7 @@ export class StopwordStore {
       }
       const { data, result } = change(this.data)
       if (data !== this.data) {
-        await writeJsonAtomically(this.filePath, data)
+        await writeJsonAtomic(this.filePath, data, JSON_STORE_WRITE_OPTIONS)
         this.data = data
       }
       return result
