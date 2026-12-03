@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { Logger } from '@book000/node-utils'
-import { SerialQueue, writeJsonAtomically } from './atomic-json'
+import { Logger, writeJsonAtomic } from '@book000/node-utils'
+import { JSON_STORE_WRITE_OPTIONS, SerialQueue } from './atomic-json'
 
 export type ChannelConfigFeature =
   'vc-speech-log' | 'word-ranking' | 'vc-word-ranking'
@@ -82,7 +82,7 @@ export class ChannelConfigStore {
         const migrated = parseChannelConfig({
           'vc-speech-log': [...new Set(this.legacyChannelIds())],
         })
-        await writeJsonAtomically(this.filePath, migrated)
+        await writeJsonAtomic(this.filePath, migrated, JSON_STORE_WRITE_OPTIONS)
         this.data = migrated
         logger.info(`👌 migrated legacy channels to ${this.filePath}`)
         return
@@ -111,7 +111,7 @@ export class ChannelConfigStore {
       if (channelIds.includes(channelId)) return 'exists'
 
       const next = { ...data, [feature]: [...channelIds, channelId] }
-      await writeJsonAtomically(this.filePath, next)
+      await writeJsonAtomic(this.filePath, next, JSON_STORE_WRITE_OPTIONS)
       this.data = next
       return 'added'
     })
@@ -130,7 +130,7 @@ export class ChannelConfigStore {
         ...data,
         [feature]: channelIds.filter((id) => id !== channelId),
       }
-      await writeJsonAtomically(this.filePath, next)
+      await writeJsonAtomic(this.filePath, next, JSON_STORE_WRITE_OPTIONS)
       this.data = next
       return 'removed'
     })

@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { Logger } from '@book000/node-utils'
-import { SerialQueue, writeJsonAtomically } from './atomic-json'
+import { Logger, writeJsonAtomic } from '@book000/node-utils'
+import { JSON_STORE_WRITE_OPTIONS, SerialQueue } from './atomic-json'
 import { ChannelConfigUnavailableError } from './channel-config-store'
 import { HISTORY_MONTHS, toMonthlyStats } from './word-ranking/aggregate'
 import { MonthlyStats } from './word-ranking/types'
@@ -133,7 +133,11 @@ export class VcWordStatsStore {
         .toSorted(([a], [b]) => (a < b ? -1 : 1))
         .slice(-RETAINED_MONTHS)
       const next: StatsData = Object.fromEntries(retained)
-      await writeJsonAtomically(this.filePath, { months: next })
+      await writeJsonAtomic(
+        this.filePath,
+        { months: next },
+        JSON_STORE_WRITE_OPTIONS
+      )
       this.data = next
     })
   }
