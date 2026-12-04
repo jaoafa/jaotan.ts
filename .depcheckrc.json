@@ -3,10 +3,6 @@
     "@types/node",
     "npm-run-all2",
     "@types/jest",
-    "typescript-json-schema",
-    "eslint-config-standard",
-    "eslint-plugin-import",
-    "eslint-plugin-n",
-    "eslint-plugin-promise"
+    "typescript-json-schema"
   ]
 }
