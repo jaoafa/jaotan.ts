@@ -28,7 +28,7 @@
     "generate-schema": "typescript-json-schema --esModuleInterop --required src/config.ts ConfigInterface -o schema/Configuration.json"
   },
   "devDependencies": {
-    "@babel/plugin-transform-modules-commonjs": "8.1.4",
+    "@babel/plugin-transform-modules-commonjs": "8.1.5",
     "@book000/eslint-config": "1.18.7",
     "@book000/node-utils": "1.27.4",
     "@napi-rs/canvas": "1.2.1",
